@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solar-annotator"
+version = "0.1.0"
+authors = [
+  { name="Victor", email="victor@iszf.example.com" },
+]
+description = "Solar Annotator Pro - Image Masking Tool"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "PyQt6>=6.4.0",
+    "numpy>=1.21.0",
+    "astropy>=5.0",
+    "matplotlib>=3.5.0",
+    "requests"
+]
+
+[project.scripts]
+solar-annotator = "solar_annotator.main:main"
+
+[tool.setuptools.packages.find]
+include = ["solar_annotator*"]
+
+[tool.setuptools.package-data]
+solar_annotator = ["ui/*.ui"]

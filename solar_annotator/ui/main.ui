@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1280</width>
+    <height>800</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Solar Annotator Pro</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QStackedWidget" name="stack">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="page_calendar">
+       <layout class="QVBoxLayout" name="calendar_layout">
+        <item>
+         <widget class="QLabel" name="label_title">
+          <property name="text">
+           <string>Solar Annotator Pro - Выбор даты наблюдений</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+          <property name="font">
+           <font>
+            <pointsize>20</pointsize>
+            <bold>true</bold>
+           </font>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QCalendarWidget" name="calendarWidget">
+          <property name="gridVisible">
+           <bool>true</bool>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btn_help">
+          <property name="text">
+           <string>Как этим пользоваться?</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      
+      <widget class="QWidget" name="page_editor">
+       <!-- We will populate this from code to keep CanvasView simple, or we can use layouts -->
+       <layout class="QHBoxLayout" name="editor_layout">
+         <item>
+           <widget class="QWidget" name="side_panel">
+             <property name="maximumSize">
+               <size>
+                 <width>320</width>
+                 <height>16777215</height>
+               </size>
+             </property>
+             <layout class="QVBoxLayout" name="panel_layout">
+               <item>
+                 <layout class="QHBoxLayout" name="top_tools">
+                   <item><widget class="QPushButton" name="btn_back"><property name="text"><string>← Назад</string></property></widget></item>
+                   <item><widget class="QPushButton" name="btn_theme"><property name="text"><string>Светлая/Темная</string></property></widget></item>
+                   <item><widget class="QPushButton" name="btn_tut"><property name="text"><string>Помощь</string></property></widget></item>
+                 </layout>
+               </item>
+               <item>
+                 <layout class="QHBoxLayout" name="nav_layout">
+                   <item><widget class="QPushButton" name="btn_prev_date"><property name="text"><string>&lt; Пред. день</string></property></widget></item>
+                   <item><widget class="QLabel" name="lbl_current_date"><property name="text"><string>--</string></property><property name="alignment"><set>Qt::AlignCenter</set></property></widget></item>
+                   <item><widget class="QPushButton" name="btn_next_date"><property name="text"><string>След. день &gt;</string></property></widget></item>
+                 </layout>
+               </item>
+               <item><widget class="QLabel" name="label_1"><property name="text"><string>РЕЖИМ</string></property></widget></item>
+               <item>
+                 <layout class="QHBoxLayout" name="mode_layout">
+                   <item><widget class="QPushButton" name="btn_draw"><property name="text"><string>🖊 Рисовать</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+                   <item><widget class="QPushButton" name="btn_pan"><property name="text"><string>✋ Двигать</string></property><property name="checkable"><bool>true</bool></property></widget></item>
+                 </layout>
+               </item>
+               
+               <item><widget class="QLabel" name="label_2"><property name="text"><string>КИСТИ</string></property></widget></item>
+               <item>
+                 <layout class="QVBoxLayout" name="brushes_layout">
+                   <!-- Brushes inserted dynamically -->
+                 </layout>
+               </item>
+
+               <item><widget class="QLabel" name="label_3"><property name="text"><string>ДЕЙСТВИЯ</string></property></widget></item>
+               <item><widget class="QPushButton" name="btn_undo"><property name="text"><string>↺ Отменить последнее</string></property></widget></item>
+               <item><widget class="QPushButton" name="btn_clear"><property name="text"><string>🗑 Очистить всё</string></property><property name="styleSheet"><string>color: #ff4d4d;</string></property></widget></item>
+               
+               <item>
+                 <spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property></spacer>
+               </item>
+
+               <item><widget class="QLabel" name="label_4"><property name="text"><string>ЗАЛИВКА И ОБВОДКА</string></property></widget></item>
+               <item><widget class="QSlider" name="slider_border"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="minimum"><number>1</number></property><property name="maximum"><number>10</number></property></widget></item>
+               <item><widget class="QSlider" name="slider_alpha"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="maximum"><number>100</number></property></widget></item>
+               <item><widget class="QPushButton" name="btn_upload"><property name="text"><string>☁️ Загрузить на сервер</string></property></widget></item>
+               <item><widget class="QPushButton" name="btn_export_json"><property name="text"><string>📄 Экспорт JSON (локально)</string></property></widget></item>
+             </layout>
+           </widget>
+         </item>
+         <item>
+           <layout class="QVBoxLayout" name="graphics_layout">
+            <property name="spacing"><number>0</number></property>
+             <item>
+               <widget class="QLabel" name="coords_label">
+                <property name="text"><string>Координаты: ...</string></property>
+               </widget>
+             </item>
+             <item>
+               <layout class="QVBoxLayout" name="canvas_container">
+                 <!-- CanvasView goes here dynamically -->
+               </layout>
+             </item>
+             <item>
+               <widget class="QWidget" name="timeline_widget">
+                 <layout class="QHBoxLayout" name="timeline_layout">
+                   <item><widget class="QPushButton" name="btn_play"><property name="text"><string>▶</string></property></widget></item>
+                   <item><widget class="QSlider" name="slider_time"><property name="orientation"><enum>Qt::Horizontal</enum></property></widget></item>
+                   <item><widget class="QLabel" name="lbl_time"><property name="text"><string>00:00</string></property></widget></item>
+                 </layout>
+               </widget>
+             </item>
+           </layout>
+         </item>
+       </layout>
+      </widget>
+      
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+</ui>
